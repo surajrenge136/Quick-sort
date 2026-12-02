@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickSort Studio — C++ DSA Interactive</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Q</div>
+      <div>
+        <div class="brand-title">QuickSort <span>Studio</span></div>
+        <div class="brand-sub">Unit II • DSA Interactive • C++ Implementation</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="soundBtn">🔊 Sound: ON</button>
+      <button class="ghost" id="copyBtn">📋 Copy C++</button>
+      <button class="ghost" id="themeBtn">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controlbar panel">
+      <div class="input-wrap">
+        <label>ARRAY INPUT</label>
+        <input id="arrayInput" value="63, 43, 83, 63, 77, 30, 42" placeholder="e.g. 45, 12, 78, 23, 9">
+      </div>
+      <button class="apply primary" id="applyBtn">Apply Array</button>
+      <div class="divider"></div>
+      <button class="preset" id="defaultBtn">↺ Default</button>
+      <button class="preset best" id="sortedBtn">⚡ Sorted</button>
+      <button class="preset worst" id="reverseBtn">🔥 Reverse</button>
+      <button class="preset" id="randomBtn">🎲 Random</button>
+      <div class="divider"></div>
+      <button class="play primary" id="playBtn">▶ Play</button>
+      <button id="prevBtn">⏮ Prev</button>
+      <button id="nextBtn">Next ⏭</button>
+      <button id="resetBtn">Reset</button>
+      <div class="speed">
+        <span>Speed</span>
+        <input id="speed" type="range" min="0.5" max="3" step="0.5" value="1">
+        <b id="speedValue">1×</b>
+      </div>
+    </section>
+
+    <section class="hero-grid">
+      <div class="panel stage-panel">
+        <div class="stage-head">
+          <div>
+            <div class="eyebrow">ARRAY EXECUTION STAGE</div>
+            <h2 id="stageTitle">Ready to partition</h2>
+          </div>
+          <div class="progress-meta">
+            <span id="passBadge">Partition 0</span>
+            <span id="stepBadge">Step 0 / 0</span>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot normal"></i> Unprocessed</span>
+          <span><i class="dot pivot"></i> Pivot</span>
+          <span><i class="dot compare"></i> Comparing</span>
+          <span><i class="dot swap"></i> Swapping</span>
+          <span><i class="dot fixed"></i> Pivot Fixed</span>
+        </div>
+
+        <div class="stage">
+          <div class="stage-glow"></div>
+          <div id="callout" class="callout">Initial array loaded</div>
+          <div id="bars" class="bars"></div>
+        </div>
+
+        <div class="timeline-row">
+          <span>Timeline</span>
+          <input id="timeline" type="range" min="0" max="0" value="0">
+        </div>
+
+        <div id="message" class="message">Click <b>Play</b> or <b>Next</b> to begin Quick Sort.</div>
+
+        <div class="metrics">
+          <div><span>LOW</span><strong id="lowMetric">—</strong></div>
+          <div><span>HIGH</span><strong id="highMetric">—</strong></div>
+          <div><span>COMPARISONS</span><strong id="comparisonMetric">0</strong></div>
+          <div><span>SWAPS</span><strong id="swapMetric">0</strong></div>
+          <div><span>RECURSIVE CALLS</span><strong id="callMetric">0</strong></div>
+        </div>
+      </div>
+
+      <aside class="panel trace-panel">
+        <div class="trace-head">
+          <div>
+            <div class="eyebrow">C++ LIVE TRACE</div>
+            <h2>Quick Sort • Lomuto Partition</h2>
+          </div>
+          <span class="tag">C++17</span>
+        </div>
+
+        <div class="code-window">
+          <div class="code-top"><span></span><span></span><span></span><em>quicksort.cpp</em></div>
+          <pre id="code"><code>
+<span data-line="1"><span class="type">int</span> <span class="fn">partition</span>(<span class="type">int</span> <span class="var">a</span>[], <span class="type">int</span> <span class="var">low</span>, <span class="type">int</span> <span class="var">high</span>) {</span>
+<span data-line="2">    <span class="type">int</span> <span class="var">pivot</span> = <span class="var">a</span>[<span class="var">high</span>];</span>
+<span data-line="3">    <span class="type">int</span> <span class="var">i</span> = <span class="var">low</span> - <span class="num">1</span>;</span>
+<span data-line="4">    <span class="kw">for</span> (<span class="type">int</span> <span class="var">j</span> = <span class="var">low</span>; <span class="var">j</span> &lt; <span class="var">high</span>; <span class="var">j</span>++) {</span>
+<span data-line="5">        <span class="kw">if</span> (<span class="var">a</span>[<span class="var">j</span>] &lt;= <span class="var">pivot</span>) {</span>
+<span data-line="6">            <span class="var">i</span>++;</span>
+<span data-line="7">            <span class="fn">swap</span>(<span class="var">a</span>[<span class="var">i</span>], <span class="var">a</span>[<span class="var">j</span>]);</span>
+<span data-line="8">        }</span>
+<span data-line="9">    }</span>
+<span data-line="10">    <span class="fn">swap</span>(<span class="var">a</span>[<span class="var">i</span> + <span class="num">1</span>], <span class="var">a</span>[<span class="var">high</span>]);</span>
+<span data-line="11">    <span class="kw">return</span> <span class="var">i</span> + <span class="num">1</span>;</span>
+<span data-line="12">}</span>
+<span data-line="13"><span class="fn">quickSort</span>(<span class="var">a</span>, <span class="var">low</span>, <span class="var">pivotIndex</span> - <span class="num">1</span>);</span>
+<span data-line="14"><span class="fn">quickSort</span>(<span class="var">a</span>, <span class="var">pivotIndex</span> + <span class="num">1</span>, <span class="var">high</span>);</span>
+</code></pre>
+        </div>
+
+        <div class="complexity">
+          <div><span>Best Case</span><b>O(n log n)</b></div>
+          <div><span>Average</span><b>O(n log n)</b></div>
+          <div><span>Worst Case</span><b>O(n²)</b></div>
+          <div><span>Space</span><b>O(log n)*</b></div>
+        </div>
+        <div class="complexity-note">* Average recursion stack for a balanced in-place implementation.</div>
+
+        <div class="trace-tip">
+          <div class="tip-icon">⌁</div>
+          <div><b>Watch the pivot</b><p>The pivot becomes fixed after partitioning. Quick Sort then recursively handles the left and right ranges.</p></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel partition-panel">
+        <div class="panel-title">
+          <div><div class="eyebrow">PARTITION MAP</div><h2>Current range</h2></div>
+          <span id="rangeLabel">[ 0 … 6 ]</span>
+        </div>
+        <div class="partition-map">
+          <div class="zone left-zone"><span>LESS / EQUAL</span><strong id="leftValues">—</strong></div>
+          <div class="zone pivot-zone"><span>PIVOT</span><strong id="pivotValue">—</strong></div>
+          <div class="zone right-zone"><span>GREATER</span><strong id="rightValues">—</strong></div>
+        </div>
+      </div>
+
+      <div class="panel recursion-panel">
+        <div class="panel-title">
+          <div><div class="eyebrow">RECURSION</div><h2>Divide & conquer</h2></div>
+        </div>
+        <div id="tree" class="tree"></div>
+      </div>
+    </section>
+
+    <section class="panel learn-panel">
+      <div class="panel-title">
+        <div><div class="eyebrow">QUICK SORT IN ONE VIEW</div><h2>How the algorithm works</h2></div>
+      </div>
+      <div class="learn-grid">
+        <div><b>01</b><h3>Choose a pivot</h3><p>Pick a value from the current range. This build uses the last element by default.</p></div>
+        <div><b>02</b><h3>Partition</h3><p>Move values ≤ pivot toward the left and larger values toward the right.</p></div>
+        <div><b>03</b><h3>Fix the pivot</h3><p>Place the pivot between the two partitions. Its position is now final.</p></div>
+        <div><b>04</b><h3>Recurse</h3><p>Repeat the same process for the left and right subarrays until each range has 0 or 1 item.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>QuickSort Studio • Interactive C++ DSA Learning Tool</footer>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
